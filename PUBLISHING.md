@@ -4,15 +4,13 @@
 website contains a copy of its rendered output, never a second Quarto source.
 Do not edit `talks/exp-26/handout/index.html` in the website repository by hand.
 
-## Repository locations and initial state
+## Website checkout and publication history
 
-The local website checkout prepared for this work is
-`C:\Users\asmit\Documents\websites\e46df133eed7d67b.github.io`.
-The similarly named `e46df133eed7d67b.github.io-main` folder beside it is an old
-export without the current design. It was left untouched. Use a current checkout
-of `e46df133eed7d67b/e46df133eed7d67b.github.io`, wherever you keep it.
+Use a current checkout of `asmith1452/asmith1452.github.io`. The local folder can
+have any name. The archived `e46df133eed7d67b.github.io-main` export predates the
+current design and is unsuitable as a publication destination.
 
-Both repositories' Pages settings were inspected on October 21, 2026. Both use
+On October 21, 2026, both repositories used
 **Deploy from a branch, main, / (root)**. The main website has the existing
 `asmith.be` custom domain; the project site inherits that domain at
 `https://asmith.be/EXP-26-Handout/`. HTTPS is enforced on both. No remote settings,
@@ -21,12 +19,13 @@ commits, pushes, or deployments were changed during preparation.
 ## Normal update from VS Code
 
 Open this project in VS Code and edit `index.qmd` as usual. In its PowerShell
-terminal, run:
+terminal, set `$websiteRoot` to your website checkout and run the following.
 
 ```powershell
+$websiteRoot = 'C:\path\to\website-checkout'
 quarto render index.qmd
-.\Sync-WebsiteHandout.ps1 -WebsiteRoot '..\e46df133eed7d67b.github.io' -WhatIf
-.\Sync-WebsiteHandout.ps1 -WebsiteRoot '..\e46df133eed7d67b.github.io'
+.\Sync-WebsiteHandout.ps1 -WebsiteRoot $websiteRoot -WhatIf
+.\Sync-WebsiteHandout.ps1 -WebsiteRoot $websiteRoot
 ```
 
 Use your actual website checkout path for `-WebsiteRoot`; absolute paths and paths

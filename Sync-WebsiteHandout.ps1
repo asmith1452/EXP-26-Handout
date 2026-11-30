@@ -2,9 +2,9 @@
 .SYNOPSIS
 Copy the rendered EXP handout and its local dependency tree to the website.
 .EXAMPLE
-.\Sync-WebsiteHandout.ps1 -WebsiteRoot '..\e46df133eed7d67b.github.io' -WhatIf
+.\Sync-WebsiteHandout.ps1 -WebsiteRoot '..\website-checkout' -WhatIf
 .EXAMPLE
-.\Sync-WebsiteHandout.ps1 -WebsiteRoot 'D:\projects\e46df133eed7d67b.github.io'
+.\Sync-WebsiteHandout.ps1 -WebsiteRoot 'D:\projects\website-checkout'
 .NOTES
 Run quarto render index.qmd first. HandoutRoot defaults to this script's folder;
 WebsiteRoot is required, so neither repository location is hard-coded. This script
